@@ -18,6 +18,7 @@ Here I publicly store presentations by topic:
 
 ## Social, emotional, and behavioral skills
 
+-   **What students *can* do: SEB skills in education** - [JLU Giessen research colloquium, 3 Dec 2026](https://feracotommaso.github.io/Slides/SEB_colloquium26/SEB_colloquium26.html){target="_blank"}
 -   **SEB skills and specific learning disabilities** - [Departmental talk](https://feracotommaso.github.io/Slides/SEB_SLD/SebSldPresentation2.html){target="_blank"}
 -   **SEB skills and self-regulated learning frameworks** - [ARP](https://feracotommaso.github.io/Slides/SEB_SRL/ARP_seb_srl_slides.html) ([pdf](https://feracotommaso.github.io/Slides/SEB_SRL/ARP_seb_srl_slides.pdf)); [ISSID](https://feracotommaso.github.io/Slides/SEB_SRL/ISSID/ISSID_seb_srl_slides.html)
 -   **SEB skills in adolescence and change goals** - [YLC presentation](https://feracotommaso.github.io/Slides/YLC/YLC_slides.html) ([pdf](https://feracotommaso.github.io/Slides/YLC/YLC_slides.pdf))

@@ -1,0 +1,21 @@
+analysis,domain,predictor,type,est,lo,hi
+pooled_r,Self-management,Self-management,skill,0.242,0.190,0.292
+pooled_r,Innovation,Innovation,skill,0.137,0.066,0.206
+pooled_r,Social engagement,Social engagement,skill,0.118,0.064,0.170
+pooled_r,Cooperation,Cooperation,skill,0.109,0.052,0.166
+pooled_r,Emotional resilience,Emotional resilience,skill,0.076,0.026,0.125
+beyond_trait,Innovation,Innovation,skill,0.181,0.15,0.21
+beyond_trait,Innovation,BF Openness,trait,-0.076,-0.12,-0.03
+beyond_trait,Self-management,Self-management,skill,0.159,0.12,0.19
+beyond_trait,Self-management,BF Conscientiousness,trait,0.147,0.10,0.19
+beyond_trait,Social engagement,Social engagement,skill,0.148,0.11,0.19
+beyond_trait,Social engagement,BF Extraversion,trait,-0.056,-0.10,-0.01
+beyond_trait,Cooperation,Cooperation,skill,0.072,0.04,0.10
+beyond_trait,Cooperation,BF Agreeableness,trait,0.040,0.00,0.08
+beyond_trait,Emotional resilience,Emotional resilience,skill,0.093,0.06,0.13
+beyond_trait,Emotional resilience,BF Neuroticism,trait,0.061,0.01,0.11
+all_skills,Self-management,Self-management,skill,0.230,0.21,0.24
+all_skills,Innovation,Innovation,skill,0.023,0.01,0.04
+all_skills,Social engagement,Social engagement,skill,-0.013,-0.03,0.00
+all_skills,Cooperation,Cooperation,skill,-0.056,-0.07,-0.04
+all_skills,Emotional resilience,Emotional resilience,skill,-0.114,-0.13,-0.10

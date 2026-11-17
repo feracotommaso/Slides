@@ -1,0 +1,840 @@
+---
+title: "What students *can* do"
+subtitle: "Social, emotional, and behavioral skills: measurement, learning, and change"
+author:
+  - name: Tommaso Feraco
+    affiliations:
+      - University of Padova
+institute: "**Research Colloquium · Educational Psychology · JLU Giessen · 3 December 2026**"
+include-in-header: assets/slidesheader.html
+format:
+  revealjs:
+    css: custom.css
+    theme: default
+    slide-number: c/t
+    self-contained: false
+    width: 1280
+    height: 720
+    margin: 0.06
+execute:
+  echo: false
+  output: true
+  cache: false
+  message: false
+  warning: false
+csl: nature.csl
+bibliography: references.bib
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(lavaan)
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(readxl)
+library(forcats)
+library(stringr)
+
+# One palette for the whole deck
+dom_levels <- c("Self-management", "Innovation", "Social engagement",
+                "Cooperation", "Emotional resilience")
+dom_cols <- c("Self-management"      = "#0072B2",
+              "Innovation"           = "#D55E00",
+              "Social engagement"    = "#E69F00",
+              "Cooperation"          = "#009E73",
+              "Emotional resilience" = "#CC79A7")
+type_cols <- c(skill = "#096040", trait = "grey60")
+accent <- "#096040"
+
+theme_seb <- function(base = 18) {
+  theme_minimal(base_size = base) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major.y = element_blank(),
+          strip.text = element_text(face = "bold", size = base),
+          legend.position = "bottom",
+          plot.background = element_rect(fill = "white", colour = NA))
+}
+
+qr <- function(url) plot(qrcode::qr_code(url))
+```
+
+## Who am I?
+
+::: columns
+::: {.column width="45%"}
+![](figures/myself.jpg){width="35%"}
+
+-   Assistant Professor, University of Padova
+-   Memory & Learning lab
+-   [Psicostat](https://psicostat.dpss.psy.unipd.it/) core team ![](figures/psicostatLogo.png){width="22px"}
+:::
+
+::: {.column width="55%"}
+**What I work on**
+
+-   **Social, emotional, and behavioral (SEB) skills**
+    -   measurement
+    -   learning and achievement
+    -   change goals
+-   Methods & meta-research
+-   Geographical psychology
+:::
+:::
+
+::: notes
+~1 min. Thank Lisa for the invitation. Mention that we already worked together on the change goals paper (JRP 2026), which closes today's talk.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Three questions for today
+
+::: {.question-box}
+**1. What are SEB skills?** And are they something more than personality traits?
+:::
+
+::: {.question-box}
+**2. What do they do at school?** Achievement, self-regulated learning, engagement, students with learning disabilities
+:::
+
+::: {.question-box}
+**3. Can they change, and do people *want* them to?** Students, parents, and teachers
+:::
+
+::: notes
+~1 min. Roadmap. Each part ends with one take-home message. ~35 minutes total, leaving room for discussion.
+:::
+
+<!-- ===================================================================== -->
+
+# Part 1 · What are SEB skills? {background-color="#eef6f2"}
+
+<!-- --------------------------------------------------------------------- -->
+
+## Everyone wants "soft skills"
+
+::: columns
+::: {.column width="55%"}
+"Soft skills", "non-cognitive skills", "21st-century skills", "socio-emotional skills", "life skills"...
+
+-   Economics: Heckman [@heckman2012]
+-   OECD & PISA [@oecd2015; @oecd2021]
+-   World Economic Forum [@worldeconomicforum2016]
+-   SEL / CASEL [@WhatCASELFramework]
+-   European Commission & national curricula [@europeancommission2016NewSkillsAgenda; @ministryofeducationuniversityandresearchmiur2018LineeGuidaPercorsi]
+:::
+
+::: {.column width="45%"}
+![](figures/institutions.png){width="100%"}
+:::
+:::
+
+::: takeaway
+Broad agreement that they matter. Little agreement on **what they are** and **how to measure them**.
+:::
+
+::: notes
+~1.5 min. The policy hype runs ahead of the science. Many labels, overlapping constructs, mostly ad-hoc measures. This is the "jingle-jangle" problem educational psychologists know well.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Traits vs. skills
+
+::: columns
+::: {.column width="48%"}
+**Personality traits**
+
+Characteristic patterns of thinking, feeling, and behaving.
+
+What someone ***tends to do*** across situations.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+**SEB skills**
+
+Functional capacities to build and maintain relationships, regulate emotions, and manage behavior toward goals and learning [@soto2021TakingSkillsSeriously; @soto2022IntegrativeFrameworkConceptualizing].
+
+What someone ***can do*** when the situation calls for it.
+:::
+:::
+
+::: takeaway
+Traits and skills can be congruent or **discrepant**: an introverted student can still lead a group project or give a talk in class.
+:::
+
+::: notes
+~1.5 min. Key distinction: typical vs. maximal behavior, tendency vs. capacity. This is what makes skills attractive for education: capacities can, in principle, be trained.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Five domains, 32 facets
+
+::: columns
+::: {.column width="42%"}
+| Big Five trait      |     | SEB skill domain          |
+|---------------------|:---:|---------------------------|
+| Conscientiousness   |  →  | **Self-management**       |
+| Openness            |  →  | **Innovation**            |
+| Extraversion        |  →  | **Social engagement**     |
+| Agreeableness       |  →  | **Cooperation**           |
+| Emotional stability |  →  | **Emotional resilience**  |
+
+: {.compare}
+:::
+
+::: {.column width="58%"}
+![](figures/sebmodel.png){width="100%"}
+:::
+:::
+
+::: {.src}
+Soto et al. (2021, 2022); Napolitano et al. (2021)
+:::
+
+::: notes
+~1 min. The integrative framework maps skills onto the Big Five space, which helps avoid inventing yet another set of constructs.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Measuring capacities, not tendencies
+
+::: {style="font-size:24px;"}
+| Domain                                  | Trait item: *I am someone who...* | Skill item: *How well can you...* |
+|-----------------------------------------|-----------------------------------|-----------------------------------|
+| Extraversion / Social engagement        | is outgoing, sociable             | start a conversation              |
+| Emotional stability / Emo. resilience   | rarely feels anxious or afraid    | calm down when feeling anxious    |
+| Conscientiousness / Self-management     | is persistent, works until done   | keep working until a task is finished |
+| Agreeableness / Cooperation             | is helpful and unselfish          | understand how other people feel  |
+| Openness / Innovation                   | is curious about many things      | come up with new ideas            |
+
+: {.compare}
+:::
+
+::: columns
+::: {.column width="50%"}
+::: {style="font-size:24px;"}
+**Italian BESSI** [@feraco2024ItalianBehavioralEmotional]: reliable, structurally valid, related to self-efficacy, procrastination, and emotion regulation.
+:::
+:::
+
+::: {.column width="50%"}
+::: {style="font-size:24px;"}
+**But** self-reported skills and traits correlate strongly (*r* ≈ .60–.70). A **dual-rating BESSI** (tendency *and* capacity for each behavior) improves discriminant and incremental validity [@pellegrinoCanWeDifferentiate2026].
+:::
+:::
+:::
+
+::: notes
+~2 min. BFI-2 vs BESSI item examples. Honest point for the audience: the skill-trait distinction is conceptually clear but empirically hard with self-reports. Our refinement asks both questions for the same behavior.
+:::
+
+<!-- ===================================================================== -->
+
+# Part 2 · What do SEB skills do at school? {background-color="#eef6f2"}
+
+<!-- --------------------------------------------------------------------- -->
+
+## A fast-growing, fragmented literature
+
+::: columns
+::: {.column width="60%"}
+**The Living SEB Skills Project** [@feracoLivingSEBSkills2026]
+
+-   Open database of all studies using the BESSI
+-   Updated continuously, coded at three levels of outcomes
+-   Three-level meta-analysis + one-stage MASEM
+-   Shiny app: anyone can re-run, subset, and download
+
+::: {style="font-size:22px;"}
+Release of 11 Nov 2026: **614** records screened · **31** papers · **39** samples (*N* = 123–30,719) · **23,286** coded correlations
+:::
+:::
+
+::: {.column width="40%"}
+```{r}
+#| fig-width: 3
+#| fig-height: 3
+qr("https://feracotommaso.github.io/living_SEB_review/shiny-app.html")
+```
+
+::: {style="text-align:center; font-size:20px;"}
+Living SEB App
+:::
+:::
+:::
+
+::: notes
+~1.5 min. Why a living review: new frameworks grow fast, and static meta-analyses are outdated by publication. Invite people to contribute data.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## SEB skills and academic achievement
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.6
+ls_res <- read.csv("data/livingSEB_achievement.csv")
+
+p_r <- ls_res %>% filter(analysis == "pooled_r") %>%
+  mutate(domain = factor(domain, levels = rev(dom_levels))) %>%
+  ggplot(aes(est, domain, colour = domain)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, linewidth = 1.4) +
+  geom_point(size = 5) +
+  geom_text(aes(label = sprintf("%.2f", est)), vjust = -1.1, size = 5.5, show.legend = FALSE) +
+  scale_colour_manual(values = dom_cols, guide = "none") +
+  coord_cartesian(xlim = c(-0.05, 0.32)) +
+  labs(title = "Pooled correlation", subtitle = "k = 13 samples, 65 effects",
+       x = "r [95% CI]", y = NULL) +
+  theme_seb()
+
+p_b <- ls_res %>% filter(analysis == "beyond_trait") %>%
+  mutate(domain = factor(domain, levels = rev(dom_levels)),
+         type = factor(type, levels = c("trait", "skill"))) %>%
+  ggplot(aes(est, domain, colour = type)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, linewidth = 1.4,
+                 position = position_dodge(width = .5)) +
+  geom_point(size = 5, position = position_dodge(width = .5)) +
+  scale_colour_manual(values = type_cols, labels = c(skill = "SEB skill", trait = "Matched Big Five trait")) +
+  coord_cartesian(xlim = c(-0.12, 0.25)) +
+  labs(title = "Skill vs. matched trait", subtitle = "OSMASEM, each pair entered together",
+       x = "β [95% CI]", y = NULL, colour = NULL) +
+  theme_seb() + theme(axis.text.y = element_blank())
+
+patchwork::wrap_plots(p_r, p_b, widths = c(1, 1))
+```
+
+::: {.src}
+Living SEB Skills Project, release 11 Nov 2026 [@feracoLivingSEBSkills2026]
+:::
+
+::: notes
+~2 min. Left: all five domains correlate positively with grades; self-management is the strongest (r = .24). Right: when each skill is entered with its matched trait, innovation, self-management, and social engagement keep β ≈ .15–.18; conscientiousness also keeps its own effect. Entering all five skills together, only self-management survives (β = .23). Caveat: cross-sectional, mostly self-report, Italian samples dominate.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## But learning is more than "skills"
+
+::: columns
+::: {.column width="50%"}
+From an educational perspective, successful students need:
+
+-   cognitive abilities
+-   motivation and goals
+-   beliefs (self-efficacy, mindset)
+-   study strategies
+-   achievement emotions
+-   engagement
+:::
+
+::: {.column width="50%"}
+![](figures/srlmodel.png){height="330px"}
+:::
+:::
+
+::: takeaway
+SEB and self-regulated learning (SRL) frameworks rarely talk to each other [but see @wang2019IntegrativeDevelopmentinsocioculturalcontextModel; @collie2024AcademicSocialemotionalFlourishing].
+**Do SEB skills add anything once SRL factors are considered?**
+:::
+
+::: notes
+~1.5 min. This is where educational psychology comes in. If SEB skills only "re-label" SRL constructs, the framework adds little to school research.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Two studies in Italian high schools ![](figures/opendata.png){width="28px"} ![](figures/opencode.png){width="28px"} ![](figures/openmaterials.png){width="28px"}
+
+::: columns
+::: {.column width="50%"}
+**Study 1** [@feraco2025SoftSkillsHigh]
+
+-   *N* = 5,075 students (age ≈ 18)
+-   BESSI-45
+-   SRL strategies, self-efficacy, learning goals, mindset, achievement emotions
+-   Grades, life satisfaction, peer acceptance
+:::
+
+::: {.column width="50%"}
+**Study 2** (Pellegrino et al.; longitudinal extension: @pellegrino2026SEBEngagementLongitudinal)
+
+-   *N* = 1,642 students (age ≈ 15.5)
+-   BESSI-45
+-   School engagement (4 dimensions)
+-   Grades, school & life satisfaction, burnout
+-   Fluid intelligence as control
+:::
+:::
+
+::: {.muted style="font-size:20px;"}
+Careless responders screened with multiple indices. Multivariate SEM; standardized coefficients.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## SEB skills map onto SRL factors
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.8
+load("data/factorScores.Rdata")
+dd[, 4:17] <- apply(dd[, 4:17], 2, scale)
+
+seb_lab <- c(SMD = "Self-management", IND = "Innovation", SED = "Social engagement",
+             COD = "Cooperation", ESD = "Emotional resilience", ERD = "Emotional resilience")
+out_lab <- c(qas = "SRL\nstrategies", selfEff = "Self-\nefficacy", goals = "Learning\ngoals",
+             mindset = "Growth\nmindset", emoPos = "Positive\nemotions", emoNeg = "Negative\nemotions",
+             media = "Grades", swls = "Life\nsatisfaction", acceptance = "Peer\nacceptance")
+
+m0 <- "acceptance+swls+media+qas+mindset+goals+selfEff+emoNeg+emoPos ~ age+sex+SMD+IND+COD+SED+ESD"
+fit0 <- sem(m0, dd, missing = "fiml")
+r0 <- standardizedSolution(fit0) %>%
+  filter(op == "~", rhs %in% names(seb_lab)) %>%
+  mutate(skill = factor(seb_lab[rhs], levels = rev(dom_levels)),
+         outcome = factor(out_lab[lhs], levels = out_lab))
+
+ggplot(r0, aes(outcome, skill, fill = est.std)) +
+  geom_tile(colour = "white", linewidth = 1.2) +
+  geom_text(aes(label = sprintf("%.2f", est.std),
+                fontface = ifelse(abs(est.std) >= .10, "bold", "plain"),
+                colour = ifelse(abs(est.std) >= .10, "black", "grey55")), size = 6) +
+  scale_colour_identity() +
+  scale_fill_gradient2(low = "#B2182B", mid = "white", high = accent,
+                       midpoint = 0, limits = c(-.45, .45), name = "β") +
+  geom_vline(xintercept = 6.5, linewidth = 1) +
+  labs(x = NULL, y = NULL) +
+  theme_seb(18) + theme(panel.grid = element_blank(), legend.position = "right")
+```
+
+::: {.src}
+Study 1, *N* = 5,075. Bold: \|β\| ≥ .10. Controls: age, sex.
+:::
+
+::: notes
+~1.5 min. Self-management and innovation go with SRL strategies, goals, and self-efficacy; emotional resilience with emotions; social engagement and cooperation with peer acceptance. A fairly theory-consistent map.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## ...but their link to grades runs *through* SRL
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.6
+m1 <- "acceptance+swls+media ~ age+sex+qas+mindset+goals+selfEff+emoNeg+emoPos+SMD+IND+COD+SED+ESD"
+fit1 <- sem(m1, dd, missing = "fiml")
+
+dumb <- bind_rows(
+  standardizedSolution(fit0) %>% mutate(model = "SEB only"),
+  standardizedSolution(fit1) %>% mutate(model = "SEB + SRL factors")) %>%
+  filter(op == "~", rhs %in% names(seb_lab), lhs %in% c("media", "swls", "acceptance")) %>%
+  mutate(skill = factor(seb_lab[rhs], levels = rev(dom_levels)),
+         outcome = factor(gsub("\n", " ", out_lab[lhs]), levels = c("Grades", "Life satisfaction", "Peer acceptance")),
+         model = factor(model, levels = c("SEB only", "SEB + SRL factors")))
+
+plot_dumbbell <- function(d) {
+  ggplot(d, aes(est.std, skill)) +
+    geom_vline(xintercept = 0, colour = "grey50") +
+    geom_vline(xintercept = c(-.1, .1), linetype = "dashed", colour = "grey70") +
+    geom_line(aes(group = skill), colour = "grey70", linewidth = 1) +
+    geom_point(aes(colour = model), size = 4.5) +
+    scale_colour_manual(values = c("grey60", accent)) +
+    facet_wrap(~outcome, nrow = 1) +
+    labs(x = "Standardized β", y = NULL, colour = NULL) +
+    theme_seb(18)
+}
+plot_dumbbell(dumb)
+```
+
+::: {.src}
+Study 1 [@feraco2025SoftSkillsHigh]
+:::
+
+::: notes
+~1.5 min. Grey: SEB skills alone. Green: adding SRL factors. Associations of self-management and innovation with grades drop from about .25 to below .10, but the associations with life satisfaction and peer acceptance remain. SEB skills look like upstream resources for learning, and direct resources for social and emotional outcomes.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## School engagement: a partial bridge
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.6
+d2 <- readxl::read_excel("data/study2data.xlsx")
+mod  <- "School_Sat+Life_Sat+Burnout+achievement ~ age+Gender+TOT_ENG+SMD+IND+SED+COD+ERD+Cattell_TOT"
+mod0 <- "School_Sat+Life_Sat+Burnout+achievement ~ age+Gender+0*TOT_ENG+SMD+IND+SED+COD+ERD+Cattell_TOT"
+fitE  <- sem(mod,  data = d2)
+fitE0 <- sem(mod0, data = d2)
+
+out2 <- c(achievement = "Grades", Life_Sat = "Life satisfaction",
+          School_Sat = "School satisfaction", Burnout = "Burnout")
+dumb2 <- bind_rows(
+  standardizedSolution(fitE0) %>% mutate(model = "SEB only"),
+  standardizedSolution(fitE)  %>% mutate(model = "SEB + engagement")) %>%
+  filter(op == "~", rhs %in% names(seb_lab)) %>%
+  mutate(skill = factor(seb_lab[rhs], levels = rev(dom_levels)),
+         outcome = factor(out2[lhs], levels = out2),
+         model = factor(model, levels = c("SEB only", "SEB + engagement")))
+plot_dumbbell(dumb2)
+```
+
+::: {.src}
+Study 2, *N* = 1,642, controlling for fluid intelligence. One-year longitudinal extension: Pellegrino et al. (2026), *Learning and Individual Differences* [@pellegrino2026SEBEngagementLongitudinal]
+:::
+
+::: notes
+~1.5 min. Engagement only partly plays the role SRL played in Study 1: it absorbs most of the self-management link with school satisfaction and part of the link with grades (self-management stays above .10), while links with life satisfaction and burnout (emotional resilience, social engagement) remain. Mention the longitudinal paper (LID 2026): SEB skills as resources for engagement over one year.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Students with specific learning disabilities
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.2
+sld <- read.csv("data/sld_meta.csv") %>%
+  mutate(domain = factor(domain, levels = dom_levels),
+         overall = study == "Overall",
+         study = factor(study, levels = rev(c("Feraco et al. (2025)", "Pellegrino et al. (2026)",
+                                              "Feraco et al. (2026)", "Overall"))))
+
+ggplot(sld, aes(est, study, colour = overall)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, linewidth = 1.2) +
+  geom_point(aes(shape = overall, size = overall)) +
+  scale_shape_manual(values = c(16, 18), guide = "none") +
+  scale_size_manual(values = c(3.5, 6), guide = "none") +
+  scale_colour_manual(values = c("grey45", accent), guide = "none") +
+  facet_wrap(~domain, nrow = 1, labeller = label_wrap_gen(12)) +
+  labs(x = "Standardized difference (SLD − typical)", y = NULL) +
+  theme_seb(16)
+```
+
+::: columns
+::: {.column width="50%"}
+::: {style="font-size:22px;"}
+**Profile:** small but consistent disadvantages, largest for self-management (*d* ≈ −.31).
+:::
+:::
+
+::: {.column width="50%"}
+::: {style="font-size:22px;"}
+**Use:** self-management predicts grades less in students with SLD; links with well-being and peer relations are similar.
+:::
+:::
+:::
+
+::: {.src}
+@feracoSocialEmotionalBehavioral2025; @pellegrinoUniversityStudentsSpecific2026; @feracoSocialEmotionalBehavioral2026
+:::
+
+::: notes
+~2 min. Three samples from middle school to university. Lower perceived skills may reflect stigma and repeated failure, not only capacity. Second message: having a skill is not the same as being able to use it for school. Implication: interventions on skill *use*, not just skill level.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Take-home message, part 2
+
+::: takeaway
+SEB skills, especially **self-management**, are related to achievement beyond personality traits.
+At school they seem to act as **upstream resources**: their link to grades runs largely through SRL processes (and partly engagement), while they keep a **direct** link to well-being and social adjustment.
+:::
+
+::: {.muted style="font-size:22px; margin-top:1em;"}
+Caveats: mostly cross-sectional, self-reported skills, Italian samples.
+:::
+
+<!-- ===================================================================== -->
+
+# Part 3 · Can they change, and do people want them to? {background-color="#eef6f2"}
+
+<!-- --------------------------------------------------------------------- -->
+
+## Age differences in adolescence
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.4
+agediff <- readxl::read_excel("data/agediff.xlsx")
+age_lab <- c(SMD = "Self-management", IND = "Innovation", SED = "Social engagement",
+             COD = "Cooperation", ESD = "Emotional resilience")
+agediff %>%
+  filter(variable %in% names(age_lab)) %>%
+  mutate(skill = factor(age_lab[variable], levels = dom_levels),
+         Gender = recode(Gender, F = "Girls", M = "Boys")) %>%
+  ggplot(aes(Age, value, colour = Gender, fill = Gender)) +
+  geom_smooth(method = "loess", span = 1, alpha = .15) +
+  scale_x_continuous(breaks = seq(12, 19, 2)) +
+  scale_colour_manual(values = c(Boys = "grey35", Girls = accent)) +
+  scale_fill_manual(values = c(Boys = "grey35", Girls = accent)) +
+  facet_wrap(~skill, nrow = 1) +
+  labs(y = "T score", colour = NULL, fill = NULL) +
+  theme_seb(16)
+```
+
+::: {.src}
+*N* = `r nrow(agediff)/5`, age 12–19, Italy, US, Germany; BESSI-192 [@feraco2023]
+:::
+
+::: notes
+~1.5 min. Cross-sectional age differences: most domains dip around 14-15 and recover in late adolescence (a "disruption" pattern). Large gender gap in emotional resilience (girls lower at all ages); girls higher in innovation and, later, cooperation and self-management; boys higher in social engagement. Not individual change, but it shows where and when support may be needed most.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Change goals: what do people *want* to change?
+
+-   Most people want to change their personality, mostly toward the socially desirable pole [@hudson2015VolitionalPersonalityTrait]
+-   Change goals predict actual change, *if* people act on them
+-   SEB skills are framed as **learnable** capacities. Are they also seen as **more desirable** and **more feasible** to change than traits?
+
+::: {style="font-size:24px; margin-top:.6em;"}
+Same behavioral definition, different framing (*tend to behave* vs. *is capable of behaving*), then:
+
+-   **Amount**: How much would you like to increase your level of [skill/trait]?
+-   **Feasibility**: How much could you increase it during the next year, if you tried?
+:::
+
+::: notes
+~1.5 min. Experimental manipulation of the framing; everything else held constant. Preregistered.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## University students ![](figures/opendata.png){width="28px"} ![](figures/opencode.png){width="28px"} ![](figures/openmaterials.png){width="28px"} ![](figures/preregistered.png){width="28px"}
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.4
+d_college <- readxl::read_excel("data/goals_college.xlsx")
+mac_lab <- c(consci = "Self-management", open = "Innovation", extrav = "Social engagement",
+             agree = "Cooperation", emosta = "Emotional resilience")
+
+summ_goals <- function(d, outcomes) {
+  d %>%
+    pivot_longer(all_of(outcomes), names_to = "Outcome", values_to = "Score") %>%
+    group_by(macrofacet, type, Outcome) %>%
+    summarise(m = mean(Score, na.rm = TRUE),
+              se = sd(Score, na.rm = TRUE) / sqrt(sum(!is.na(Score))), .groups = "drop") %>%
+    mutate(domain = factor(mac_lab[macrofacet], levels = rev(dom_levels)),
+           Outcome = str_to_title(Outcome))
+}
+
+plot_goals <- function(s, facet_formula, ncol = NULL) {
+  ggplot(s, aes(m, domain, colour = type)) +
+    geom_errorbarh(aes(xmin = m - 1.96 * se, xmax = m + 1.96 * se), height = 0,
+                   linewidth = 1.2, position = position_dodge(width = .55)) +
+    geom_point(size = 4, position = position_dodge(width = .55)) +
+    scale_colour_manual(values = type_cols, labels = c(skill = "Skill framing", trait = "Trait framing")) +
+    (if (is.null(ncol)) facet_grid(facet_formula) else facet_wrap(facet_formula, ncol = ncol)) +
+    labs(x = "Mean [95% CI]", y = NULL, colour = NULL) +
+    theme_seb(16)
+}
+
+summ_goals(d_college, c("amount", "feasibility", "motivation", "implications")) %>%
+  mutate(Outcome = factor(recode(Outcome, Implications = "Impact"),
+                          levels = c("Amount", "Feasibility", "Motivation", "Impact"))) %>%
+  plot_goals(~Outcome, ncol = 4)
+```
+
+::: {.src}
+*N* = `r nrow(d_college)/10`, Italy and US [@feraco2025DifferencesChangeGoals]
+:::
+
+::: notes
+~1.5 min. Skill framing (green) mostly raises desired change, motivation, and expected impact for self-management and social engagement; feasibility is clearly higher for social engagement skills than for extraversion. Little difference for emotional resilience and innovation. (Check against the PAID paper before the talk.)
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Adolescents, parents, and teachers
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.8
+students <- readxl::read_excel("data/goals_studentsData.xlsx")
+students <- students[students$duration > median(students$duration) / 3, ]
+parents  <- readxl::read_excel("data/goals_parentsData.xlsx")
+parents  <- parents[parents$duration > median(parents$duration) / 3, ]
+teachers <- readxl::read_excel("data/goals_teacherData.xlsx")
+teachers <- teachers[teachers$TIME_SUM > median(teachers$TIME_SUM) / 3, ]
+
+to_long <- function(d, group) {
+  traits <- c(Extrav = "extrav", Agree = "agree", Consci = "consci", EmoSta = "emosta", Open = "open")
+  skills <- c(SocEng = "extrav", Cooper = "agree", SlfMan = "consci", EmoRes = "emosta", Innov = "open")
+  bind_rows(
+    lapply(names(traits), function(k) tibble(type = "trait", macrofacet = traits[[k]],
+      amount = d[[paste0(k, "_amount")]], feasibility = d[[paste0(k, "_feasibility")]])),
+    lapply(names(skills), function(k) tibble(type = "skill", macrofacet = skills[[k]],
+      amount = d[[paste0(k, "_amount")]], feasibility = d[[paste0(k, "_feasibility")]]))
+  ) %>% mutate(group = group)
+}
+
+goals3 <- bind_rows(to_long(students, "Students"),
+                    to_long(parents, "Parents (about their child)"),
+                    to_long(teachers, "Teachers (about their students)"))
+
+goals3 %>%
+  group_by(group) %>%
+  group_modify(~ summ_goals(.x, c("amount", "feasibility"))) %>%
+  ungroup() %>%
+  mutate(group = factor(group, levels = c("Students", "Parents (about their child)",
+                                          "Teachers (about their students)"))) %>%
+  plot_goals(Outcome ~ group)
+```
+
+::: {.src}
+*N* = `r nrow(students)` students, `r nrow(parents)` parents, `r nrow(teachers)` teachers [@feraco2026ComparingChangeGoals]
+:::
+
+::: notes
+~2 min. Joint work with Hayley Jach, Lisa Bardach, Kou Murayama, Madison Sewell, Chris Napolitano, and Chris Soto. Teachers want the most change for their students (about 4 vs 3.1-3.5 for students and parents). The skill framing effect is largest for teachers (amount and feasibility higher for self-management, social engagement, cooperation, emotional resilience); for students and parents it is concentrated on social engagement (and feasibility of emotional resilience for students). (Check against the published JRP numbers before the talk.)
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Do teachers feel ready to teach them?
+
+```{r}
+#| fig-width: 13
+#| fig-height: 6
+teach_eff <- readxl::read_excel("data/teachers_efficacy.xlsx")
+
+bessi_label_vec <- c("Task management", "Time management", "Detail management", "Organizational skill",
+  "Responsibility", "Consistency", "Goal regulation", "Rule-following", "Decision-making",
+  "Leadership", "Persuasive skill", "Conversational skill", "Expressive skill", "Energy regulation",
+  "Teamwork", "Capacity for trust", "Perspective-taking", "Social warmth", "Ethical competence",
+  "Stress regulation", "Capacity for optimism", "Anger management", "Confidence regulation", "Impulse regulation",
+  "Abstract thinking", "Creativity", "Artistic skill", "Cultural competence", "Information processing",
+  "Adaptability", "Independence", "Self-reflection")
+domain_vec <- c(rep("Self-management", 9), rep("Social engagement", 5), rep("Cooperation", 5),
+                rep("Emotional resilience", 5), rep("Innovation", 5), rep("Compound", 3))
+
+item_stats <- teach_eff %>%
+  select(starts_with("BESSI_")) %>%
+  pivot_longer(everything(), names_to = "item", values_to = "x") %>%
+  group_by(item) %>%
+  summarise(m = mean(x, na.rm = TRUE), se = sd(x, na.rm = TRUE) / sqrt(sum(!is.na(x))), .groups = "drop") %>%
+  mutate(idx = as.integer(str_remove(item, "^BESSI_")),
+         label = bessi_label_vec[idx],
+         Domain = factor(domain_vec[idx], levels = c(dom_levels, "Compound")),
+         label = fct_reorder(label, m)) %>%
+  filter(!is.na(label))
+
+ggplot(item_stats, aes(m, label, colour = Domain)) +
+  geom_errorbarh(aes(xmin = m - 1.96 * se, xmax = m + 1.96 * se), height = 0, linewidth = 1.2) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = c(dom_cols, Compound = "grey50")) +
+  labs(x = "Confidence in teaching the skill (mean [95% CI])", y = NULL, colour = NULL) +
+  theme_seb(14) +
+  theme(legend.position = "right", panel.grid.major.y = element_line(colour = "grey93"))
+```
+
+::: {.src}
+*N* = `r nrow(teach_eff)` teachers, each rated 20 random facets (Pellegrino, ..., Feraco, in prep.)
+:::
+
+::: notes
+~1.5 min. Most confident: cultural and ethical competence, rule-following, responsibility, social warmth (classic "citizenship" goals of school). Least confident: leadership, capacity for trust, abstract thinking, consistency, time management, anger management. Possible targets for teacher training.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Take-home message, part 3
+
+::: takeaway
+SEB skills show meaningful **age differences** in adolescence.
+Students, parents, and teachers **want** them to improve, and the skill framing tends to make change look **more feasible**.
+Teachers' confidence varies a lot across skills.
+:::
+
+::: {.muted style="font-size:22px; margin-top:1em;"}
+Wanting to change is not changing: we still need **intervention** studies that test whether (and which) skills can be trained at school.
+:::
+
+<!-- ===================================================================== -->
+
+# Wrapping up {background-color="#eef6f2"}
+
+<!-- --------------------------------------------------------------------- -->
+
+## Three answers (for now)
+
+::: {.question-box}
+**What are they?** Capacities that are conceptually distinct from traits, but hard to separate with self-reports.
+:::
+
+::: {.question-box}
+**What do they do at school?** Upstream resources for learning (via SRL and engagement) and direct resources for well-being.
+:::
+
+::: {.question-box}
+**Can they change?** People want them to and think they can, especially when framed as skills. Evidence on *how* is the next step.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Questions for our discussion
+
+-   Are SEB skills *new* constructs for educational psychology, or a common language for things we already study (SRL, self-efficacy, engagement)?
+-   How should we measure **capacities** at school, beyond self-reports (performance tasks, teacher reports, situational judgment)?
+-   Should interventions target **having** skills or **using** them for learning (e.g., students with SLD)?
+-   Who should own SEB skill development at school, and how do we prepare **teachers** for it?
+
+::: notes
+Use these as seeds if the discussion needs a starting point.
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+## Thank you!
+
+::: columns
+::: {.column width="60%"}
+::: people
+![](figures/chiara.png){width="13%"} ![](figures/barbara.png){width="13%"} ![](figures/gerardo.png){width="13%"} ![](figures/nicole.png){width="13%"}
+
+![](figures/soto.png){width="13%"} ![](figures/hudson.png){width="13%"} ![](figures/jach.png){width="13%"}
+:::
+
+::: {style="font-size:20px;"}
+Chiara Meneghetti, Barbara Carretti, Gerardo Pellegrino, Nicole Casali, Margherita Calderan, Christopher J. Soto, Nathan W. Hudson, Hayley K. Jach, Lisa Bardach, Kou Murayama, Madison N. Sewell, Christopher M. Napolitano, and many others
+:::
+
+tommaso.feraco\@unipd.it
+:::
+
+::: {.column width="40%"}
+```{r}
+#| fig-width: 3
+#| fig-height: 3
+qr("https://feracotommaso.github.io/Slides/SEB_colloquium26/SEB_colloquium26.html")
+```
+
+::: {style="text-align:center; font-size:20px;"}
+Slides, data & code
+:::
+:::
+:::
+
+<!-- --------------------------------------------------------------------- -->
+
+# References {.scrollable}
+
+::: {#refs style="font-size:16px;"}
+:::

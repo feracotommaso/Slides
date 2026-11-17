@@ -1,0 +1,137 @@
+
+.reveal {
+  font-size: 32px;
+}
+
+.reveal .small {
+  font-size: 26px;
+}
+
+.reveal .smaller {
+  font-size: 22px;
+}
+
+.reveal .smallest {
+  font-size: 18px;
+}
+
+.reveal pre {
+  font-size: 22px;
+}
+
+.reveal pre code {
+  color: #216D6E;
+}
+
+.reveal .small-code pre {
+  font-size: 16px;
+}
+
+.reveal .large-code pre {
+  font-size: 26px;
+}
+
+summary {
+    font-size: 22px;
+}
+
+.reveal .cell-output-error pre code {
+  color: #FF2244 !important;
+  font-style: italic;
+  font-size: 110%;
+}
+
+pre code.sourceCode.python {
+    background-color: #EFF9EE !important; 
+    padding: 0.2em !important;
+    border-radius: 5px !important;
+    /*font-family: DejaVu Sans Mono !important;*/
+}
+
+pre code.sourceCode.r {
+    background-color: #EEEEFF !important; 
+    padding: 0.2em;
+    border-radius: 5px;
+}
+
+
+.sourceCode.r span.co {
+    color: #777799 !important;
+    font-style: italic !important;
+}
+.sourceCode.r span.fu {
+    color: #darkblue !important;
+}
+
+.sourceCode.python span.dv  {
+    color: #EE5522!important;
+}
+.sourceCode.python span.co {
+    color: #779997 !important;
+    font-style: italic !important;
+}
+.sourceCode.python span.op {
+    color: #004400 !important;
+}
+.sourceCode.python span.im {
+    color: #1881cc !important;
+}
+
+.reveal a {
+  color: #096040;
+  border-radius: 3px;
+}
+
+.reveal ::selection {
+    background-color: #096040 !important;
+    color: white;
+}
+
+/* ---- additions for the SEB colloquium deck ---- */
+:root {
+  --seb-accent: #096040;
+  --seb-muted: #6b7280;
+  --seb-soft: #eef6f2;
+}
+
+.reveal h1, .reveal h2 { color: #1f2937; }
+.reveal .slide-number { font-size: 14px; }
+
+.reveal .part-label {
+  color: var(--seb-accent);
+  font-size: 22px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.reveal .takeaway {
+  background: var(--seb-soft);
+  border-left: 6px solid var(--seb-accent);
+  padding: .4em .8em;
+  margin-top: .6em;
+  font-size: 26px;
+}
+
+.reveal .muted { color: var(--seb-muted); }
+
+.reveal .src {
+  position: absolute;
+  bottom: -28px;
+  left: 0;
+  font-size: 16px;
+  color: var(--seb-muted);
+}
+
+.reveal .question-box {
+  border: 2px solid var(--seb-accent);
+  border-radius: 8px;
+  padding: .5em .8em;
+  margin: .3em 0;
+  font-size: 26px;
+}
+
+.reveal table.compare { font-size: 22px; width: 100%; }
+.reveal table.compare th { background: var(--seb-accent); color: white; }
+
+.reveal .people img { margin: 0 4px; border-radius: 50%; }
