@@ -115,6 +115,16 @@ pre code.sourceCode.r {
 
 .reveal .muted { color: var(--seb-muted); }
 
+.reveal .alert {
+  background: #fff7e6;
+  border-left: 6px solid #d97706;
+  padding: .3em .8em;
+  margin-top: .5em;
+  font-size: 22px;
+}
+.reveal .alert p { margin: .25em 0; }
+.reveal .alert ul { margin: 0 0 .2em 0; }
+
 .reveal .src {
   position: absolute;
   bottom: -28px;

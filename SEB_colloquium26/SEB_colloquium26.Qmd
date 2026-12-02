@@ -97,7 +97,7 @@ qr <- function(url) plot(qrcode::qr_code(url))
 :::
 
 ::: {.question-box}
-**2. What do they do at school?** Achievement, self-regulated learning, engagement, students with learning disabilities
+**2. What do they do at school?** Achievement, self-regulated learning, engagement
 :::
 
 ::: {.question-box}
@@ -219,22 +219,18 @@ Soto et al. (2021, 2022); Napolitano et al. (2021)
 : {.compare}
 :::
 
-::: columns
-::: {.column width="50%"}
-::: {style="font-size:24px;"}
-**Italian BESSI** [@feraco2024ItalianBehavioralEmotional]: reliable, structurally valid, related to self-efficacy, procrastination, and emotion regulation.
-:::
-:::
+::: alert
+**⚠ Self-reported skills and traits overlap a lot:** matched pairs correlate *r* ≈ .58–.71 (Living SEB pooled estimates).
 
-::: {.column width="50%"}
-::: {style="font-size:24px;"}
-**But** self-reported skills and traits correlate strongly (*r* ≈ .60–.70). A **dual-rating BESSI** (tendency *and* capacity for each behavior) improves discriminant and incremental validity [@pellegrinoCanWeDifferentiate2026].
-:::
-:::
+Proposed solutions:
+
+-   **Dual-rating format**: rate both the *tendency* and the *capacity* for the same behavior, with clearer instructions and a wider scale [@pellegrinoCanWeDifferentiate2026]
+-   **Other informants**: parent and teacher reports
+-   **Beyond questionnaires**: performance-based and behavioral measures of capacity
 :::
 
 ::: notes
-~2 min. BFI-2 vs BESSI item examples. Honest point for the audience: the skill-trait distinction is conceptually clear but empirically hard with self-reports. Our refinement asks both questions for the same behavior.
+~2 min. BFI-2 vs BESSI item examples. Honest point for the audience: the skill-trait distinction is conceptually clear but empirically hard with self-reports. The dual-rating BESSI asks both questions for the same behavior and improved discriminant and incremental validity in Italian high school students; parent reports added validity evidence.
 :::
 
 <!-- ===================================================================== -->
@@ -355,7 +351,7 @@ SEB and self-regulated learning (SRL) frameworks rarely talk to each other [but 
 
 <!-- --------------------------------------------------------------------- -->
 
-## Two studies in Italian high schools ![](figures/opendata.png){width="28px"} ![](figures/opencode.png){width="28px"} ![](figures/openmaterials.png){width="28px"}
+## Two studies in Italian high schools
 
 ::: columns
 ::: {.column width="50%"}
@@ -501,53 +497,6 @@ Study 2, *N* = 1,642, controlling for fluid intelligence. One-year longitudinal 
 
 <!-- --------------------------------------------------------------------- -->
 
-## Students with specific learning disabilities
-
-```{r}
-#| fig-width: 13
-#| fig-height: 5.2
-sld <- read.csv("data/sld_meta.csv") %>%
-  mutate(domain = factor(domain, levels = dom_levels),
-         overall = study == "Overall",
-         study = factor(study, levels = rev(c("Feraco et al. (2025)", "Pellegrino et al. (2026)",
-                                              "Feraco et al. (2026)", "Overall"))))
-
-ggplot(sld, aes(est, study, colour = overall)) +
-  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
-  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, linewidth = 1.2) +
-  geom_point(aes(shape = overall, size = overall)) +
-  scale_shape_manual(values = c(16, 18), guide = "none") +
-  scale_size_manual(values = c(3.5, 6), guide = "none") +
-  scale_colour_manual(values = c("grey45", accent), guide = "none") +
-  facet_wrap(~domain, nrow = 1, labeller = label_wrap_gen(12)) +
-  labs(x = "Standardized difference (SLD − typical)", y = NULL) +
-  theme_seb(16)
-```
-
-::: columns
-::: {.column width="50%"}
-::: {style="font-size:22px;"}
-**Profile:** small but consistent disadvantages, largest for self-management (*d* ≈ −.31).
-:::
-:::
-
-::: {.column width="50%"}
-::: {style="font-size:22px;"}
-**Use:** self-management predicts grades less in students with SLD; links with well-being and peer relations are similar.
-:::
-:::
-:::
-
-::: {.src}
-@feracoSocialEmotionalBehavioral2025; @pellegrinoUniversityStudentsSpecific2026; @feracoSocialEmotionalBehavioral2026
-:::
-
-::: notes
-~2 min. Three samples from middle school to university. Lower perceived skills may reflect stigma and repeated failure, not only capacity. Second message: having a skill is not the same as being able to use it for school. Implication: interventions on skill *use*, not just skill level.
-:::
-
-<!-- --------------------------------------------------------------------- -->
-
 ## Take-home message, part 2
 
 ::: takeaway
@@ -616,7 +565,7 @@ Same behavioral definition, different framing (*tend to behave* vs. *is capable 
 
 <!-- --------------------------------------------------------------------- -->
 
-## University students ![](figures/opendata.png){width="28px"} ![](figures/opencode.png){width="28px"} ![](figures/openmaterials.png){width="28px"} ![](figures/preregistered.png){width="28px"}
+## University students
 
 ```{r}
 #| fig-width: 13
@@ -789,47 +738,17 @@ Wanting to change is not changing: we still need **intervention** studies that t
 
 <!-- --------------------------------------------------------------------- -->
 
-## Questions for our discussion
+# Thank you! {.center style="text-align:center;"}
 
--   Are SEB skills *new* constructs for educational psychology, or a common language for things we already study (SRL, self-efficacy, engagement)?
--   How should we measure **capacities** at school, beyond self-reports (performance tasks, teacher reports, situational judgment)?
--   Should interventions target **having** skills or **using** them for learning (e.g., students with SLD)?
--   Who should own SEB skill development at school, and how do we prepare **teachers** for it?
-
-::: notes
-Use these as seeds if the discussion needs a starting point.
-:::
-
-<!-- --------------------------------------------------------------------- -->
-
-## Thank you!
-
-::: columns
-::: {.column width="60%"}
-::: people
-![](figures/chiara.png){width="13%"} ![](figures/barbara.png){width="13%"} ![](figures/gerardo.png){width="13%"} ![](figures/nicole.png){width="13%"}
-
-![](figures/soto.png){width="13%"} ![](figures/hudson.png){width="13%"} ![](figures/jach.png){width="13%"}
-:::
-
-::: {style="font-size:20px;"}
-Chiara Meneghetti, Barbara Carretti, Gerardo Pellegrino, Nicole Casali, Margherita Calderan, Christopher J. Soto, Nathan W. Hudson, Hayley K. Jach, Lisa Bardach, Kou Murayama, Madison N. Sewell, Christopher M. Napolitano, and many others
-:::
-
-tommaso.feraco\@unipd.it
-:::
-
-::: {.column width="40%"}
+::: {style="text-align:center;"}
 ```{r}
 #| fig-width: 3
 #| fig-height: 3
+#| fig-align: center
 qr("https://feracotommaso.github.io/Slides/SEB_colloquium26/SEB_colloquium26.html")
 ```
 
-::: {style="text-align:center; font-size:20px;"}
-Slides, data & code
-:::
-:::
+tommaso.feraco\@unipd.it
 :::
 
 <!-- --------------------------------------------------------------------- -->
@@ -838,3 +757,53 @@ Slides, data & code
 
 ::: {#refs style="font-size:16px;"}
 :::
+
+<!-- --------------------------------------------------------------------- -->
+
+# Backup {background-color="#eef6f2"}
+
+## Students with specific learning disabilities
+
+```{r}
+#| fig-width: 13
+#| fig-height: 5.2
+sld <- read.csv("data/sld_meta.csv") %>%
+  mutate(domain = factor(domain, levels = dom_levels),
+         overall = study == "Overall",
+         study = factor(study, levels = rev(c("Feraco et al. (2025)", "Pellegrino et al. (2026)",
+                                              "Feraco et al. (2026)", "Overall"))))
+
+ggplot(sld, aes(est, study, colour = overall)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, linewidth = 1.2) +
+  geom_point(aes(shape = overall, size = overall)) +
+  scale_shape_manual(values = c(16, 18), guide = "none") +
+  scale_size_manual(values = c(3.5, 6), guide = "none") +
+  scale_colour_manual(values = c("grey45", accent), guide = "none") +
+  facet_wrap(~domain, nrow = 1, labeller = label_wrap_gen(12)) +
+  labs(x = "Standardized difference (SLD − typical)", y = NULL) +
+  theme_seb(16)
+```
+
+::: columns
+::: {.column width="50%"}
+::: {style="font-size:22px;"}
+**Profile:** small but consistent disadvantages, largest for self-management (*d* ≈ −.31).
+:::
+:::
+
+::: {.column width="50%"}
+::: {style="font-size:22px;"}
+**Use:** self-management predicts grades less in students with SLD; links with well-being and peer relations are similar.
+:::
+:::
+:::
+
+::: {.src}
+@feracoSocialEmotionalBehavioral2025; @pellegrinoUniversityStudentsSpecific2026; @feracoSocialEmotionalBehavioral2026
+:::
+
+::: notes
+~2 min. Three samples from middle school to university. Lower perceived skills may reflect stigma and repeated failure, not only capacity. Second message: having a skill is not the same as being able to use it for school. Implication: interventions on skill *use*, not just skill level.
+:::
+
